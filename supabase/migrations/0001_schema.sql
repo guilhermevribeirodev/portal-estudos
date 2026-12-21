@@ -122,6 +122,13 @@ begin
   end loop;
 end $$;
 
+-- Acesso pela Data API: só usuários logados (o RLS acima ainda filtra linha a linha).
+-- Explícito porque o projeto pode ter "Grant API access to new tables automatically" desligado.
+revoke all on public.concursos, public.disponibilidade, public.disciplinas, public.topicos,
+              public.revisoes, public.sessoes, public.pausas from anon;
+grant select, insert, update, delete on public.concursos, public.disponibilidade, public.disciplinas,
+      public.topicos, public.revisoes, public.sessoes, public.pausas to authenticated;
+
 -- ---------------------------------------------------------------------------
 -- Disponibilidade padrão para cada novo usuário: seg–sex 2h, sáb/dom 3h
 -- ---------------------------------------------------------------------------
@@ -186,3 +193,6 @@ select
   count(*)               as sessoes
 from public.vw_sessoes_finalizadas
 group by user_id, dia, disciplina_id, disciplina, atividade;
+
+revoke all on public.vw_sessoes_finalizadas, public.vw_horas_por_dia from anon;
+grant select on public.vw_sessoes_finalizadas, public.vw_horas_por_dia to authenticated;

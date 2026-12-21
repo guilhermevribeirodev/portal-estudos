@@ -1,7 +1,14 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { io } from "next/cache";
 
+/**
+ * Cliente do Supabase para Server Components e Server Functions.
+ * O `await io()` marca o que vem depois como "calculado a cada requisição": os dados do
+ * usuário e as leituras de data/hora (inclusive as internas do Supabase) nunca entram no prerender.
+ */
 export async function createClient() {
+  await io();
   const cookieStore = await cookies();
 
   return createServerClient(

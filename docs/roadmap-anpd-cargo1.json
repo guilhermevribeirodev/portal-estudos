@@ -1,0 +1,184 @@
+{
+  "concurso": {
+    "nome": "ANPD 2026",
+    "cargo": "Cargo 1 – Especialista em Regulação de Proteção de Dados – Formação: Dados e Regulação",
+    "banca": "Cebraspe",
+    "data_prova": "2027-04-18",
+    "edital": "Edital nº 1 – ANPD, de 18/12/2026 (DOU de 21/12/2026), item 17"
+  },
+  "disciplinas": [
+    {
+      "nome": "Língua Portuguesa",
+      "bloco": "basicos",
+      "peso": 1.5,
+      "topicos": [
+        "1 Compreensão e interpretação de textos de gêneros variados",
+        "2 Reconhecimento de tipos e gêneros textuais",
+        "3 Domínio da ortografia oficial",
+        "4 Coesão textual: referenciação, substituição, repetição e conectores (4.1)",
+        "4.2 Emprego de tempos e modos verbais",
+        "5.1 Emprego das classes de palavras",
+        "5.2–5.3 Coordenação e subordinação (orações e termos)",
+        "5.4 Emprego dos sinais de pontuação",
+        "5.5 Concordância verbal e nominal",
+        "5.6 Regência verbal e nominal",
+        "5.7 Emprego do sinal indicativo de crase",
+        "5.8 Colocação dos pronomes átonos",
+        "6 Reescrita: significação, substituição, reorganização e níveis de formalidade",
+        "7 Correspondência oficial (Manual de Redação da Presidência da República)"
+      ]
+    },
+    {
+      "nome": "Ética Pública e Responsabilidade Profissional",
+      "bloco": "basicos",
+      "peso": 0.5,
+      "topicos": [
+        "1 Decreto 1.171/1994: fundamentos da ética pública e conflitos entre valores",
+        "2 Lei 8.112/1990: deveres, autonomia técnica, limites da obediência hierárquica e uso de recursos públicos",
+        "3.1 Conflito de interesses: Lei 12.813/2013 (arts. 3º a 5º, 8º e 10)",
+        "3.2 Impedimento e suspeição: Lei 9.784/1999 (arts. 18 a 21)"
+      ]
+    },
+    {
+      "nome": "Noções de Regulação e Agências Reguladoras",
+      "bloco": "basicos",
+      "peso": 1.0,
+      "topicos": [
+        "1 Papel regulador do Estado: pressupostos, objetivos e instrumentos",
+        "1.2 Falhas de mercado: externalidades, bens públicos e comuns, assimetria de informação, barreiras de entrada",
+        "1.3 Falhas de governo; regulação, desregulação e re-regulação",
+        "2 Lei 13.848/2019 (Lei das Agências Reguladoras)",
+        "3–4 Governança regulatória; intervenções e estratégias regulatórias",
+        "5–7 Agenda Regulatória: participação, controle social, planejamento, monitoramento e revisões",
+        "8 Métodos de avaliação de resultado regulatório",
+        "9 Regulação responsiva",
+        "10–11 Agências reguladoras: histórico, características, controle, autonomia e poder normativo",
+        "12 Transformação digital e regulação: dados, IA e riscos no setor público",
+        "13 LINDB (Decreto-Lei 4.657/1942, arts. 20 a 30)",
+        "14 Lei 13.874/2019 (Lei da Liberdade Econômica)"
+      ]
+    },
+    {
+      "nome": "Noções de Direito Administrativo",
+      "bloco": "basicos",
+      "peso": 1.25,
+      "topicos": [
+        "1 e 5 Conceito, fontes, regime jurídico-administrativo e princípios",
+        "2 Ato administrativo: requisitos, atributos, espécies, extinção, convalidação e decadência",
+        "3 Agentes públicos: Lei 8.112/1990 e disposições constitucionais",
+        "4 Poderes da administração (hierárquico, disciplinar, regulamentar, de polícia) e abuso de poder",
+        "6 Organização administrativa: direta e indireta, autarquias, fundações, empresas estatais",
+        "7 Controle da administração (administrativo, judicial, legislativo)",
+        "7.4 Improbidade administrativa: Lei 8.429/1992",
+        "8 Processo administrativo: Lei 9.784/1999",
+        "9 Competência: delegação e avocação",
+        "10 Lei de Acesso à Informação (Lei 12.527/2011) e Decretos 7.724/2012 e 7.845/2012",
+        "11 Lei 9.986/2000: dirigentes, mandatos, vedações e quarentena"
+      ]
+    },
+    {
+      "nome": "Noções de Proteção de Dados, Crianças e Adolescentes no Ambiente Digital e Plataformas Digitais",
+      "bloco": "basicos",
+      "peso": 1.75,
+      "topicos": [
+        "1 Privacidade e proteção de dados como direito fundamental",
+        "2.1–2.2 LGPD: conceitos, âmbito de aplicação, dados sensíveis, anonimização e pseudonimização",
+        "2.3 Princípios da LGPD",
+        "2.4 Hipóteses legais de tratamento",
+        "2.5 Direitos dos titulares",
+        "2.6–2.8 Agentes de tratamento, encarregado e Resolução CD/ANPD nº 18/2024",
+        "2.9 Segurança, boas práticas e comunicação de incidentes",
+        "2.10 Transferência internacional de dados",
+        "2.11 Fiscalização e sanções administrativas",
+        "2.12 Proteção de dados no setor público",
+        "3.1–3.4 ECA Digital (Lei 15.211/2025): proteção integral, melhor interesse e tratamento de dados de crianças",
+        "3.5–3.8 ECA Digital: conceitos, deveres de prevenção, aferição de idade e supervisão parental",
+        "3.9–3.12 ECA Digital: jogos, publicidade, redes sociais, violações graves, transparência e sanções; Decreto 12.880/2026",
+        "4 Marco Civil da Internet, Decretos 12.975/2026 e 12.976/2026: responsabilidade dos provedores e regulação de plataformas",
+        "5 ANPD: competências, atuação regulatória e Regimento Interno (Resolução CD/ANPD nº 36/2026)"
+      ]
+    },
+    {
+      "nome": "Estatística, Programação e Análise de Dados",
+      "bloco": "especificos",
+      "peso": 1.25,
+      "topicos": [
+        "1 Exploração e descrição: tipos de variáveis, frequências, medidas de posição e dispersão, visualização, anomalias",
+        "2.1 Probabilidade e distribuições em aplicações",
+        "2.1 Amostragem, estimação e intervalos de confiança",
+        "2.1–2.2 Testes de hipóteses, erros de inferência, significância estatística e relevância prática",
+        "3.1 Correlação, regressão e ANOVA: pressupostos e tamanho de efeito",
+        "3.2 Associação, predição e causalidade; seleção e representatividade em dados administrativos",
+        "4.1 Python 3: estruturas de dados, fluxo, funções, módulos, arquivos e exceções",
+        "4.1 Python 3: leitura e depuração de rotinas de dados, testes e reprodutibilidade",
+        "5.1 Preparação de dados: ausentes, inconsistências, duplicações, outliers e desbalanceamento",
+        "5.1 Transformação, codificação, normalização, engenharia e seleção de atributos; vazamento de informação"
+      ]
+    },
+    {
+      "nome": "Aprendizado de Máquina e Inteligência Artificial",
+      "bloco": "especificos",
+      "peso": 1.25,
+      "topicos": [
+        "1.1 Aprendizado supervisionado, não supervisionado, semi-supervisionado e por reforço",
+        "1.2 Regressão, classificação, agrupamento, redução de dimensionalidade e detecção de anomalias",
+        "1.2 Regularização, ensembles, sobreajuste e subajuste",
+        "2 Validação: treino/validação/teste, validação cruzada e temporal, vazamento, viés e variância",
+        "3.1–3.2 Métricas: precisão, sensibilidade, especificidade, calibração, regressão; custos de FP e FN",
+        "3.3–3.5 Desempenho por grupos, discriminação, explicabilidade e limites de escores",
+        "4.1–4.2 Redes neurais: perceptron, MLP, ativação, perda, otimização e retropropagação",
+        "4.3–4.5 CNNs, RNNs, transformers e transferência de aprendizado",
+        "5.1–5.2 PLN: pré-processamento, classificação de textos, embeddings e similaridade semântica",
+        "5.3–5.5 LLMs: prompts, RAG, ajuste de modelos, avaliação e alucinações",
+        "6 Agentes de IA: ferramentas, autorização, rastreabilidade, prompt injection e limites de autonomia"
+      ]
+    },
+    {
+      "nome": "Ciência de Dados",
+      "bloco": "especificos",
+      "peso": 1.0,
+      "topicos": [
+        "1 Dado, informação, conhecimento; dados estruturados, não estruturados e abertos",
+        "2 Coleta, tratamento, armazenamento, integração e recuperação de dados",
+        "3 Bancos de dados relacionais: metadados, tabelas, visões, índices, chaves e relacionamentos",
+        "4 Modelagem relacional, dimensional e multidimensional",
+        "5 Planilhas e SQL",
+        "6 Processo de ciência de dados: CRISP-DM e pré-processamento",
+        "7 Visualização e análise exploratória",
+        "8 Mineração de dados: classificação, associação, regressão, clusterização, anomalias e modelagem preditiva",
+        "9 Aprendizado de máquina: algoritmos e métricas (revisão integrada com a disciplina de ML)",
+        "10 Big Data: conceitos, premissas e soluções",
+        "11.1–11.2 BI: Data Warehouse, Data Mart, Data Lake, Data Mesh e modelagem dimensional",
+        "11.3–11.8 Qualidade e governança de dados, dashboards, geoprocessamento e conectores"
+      ]
+    },
+    {
+      "nome": "Economia",
+      "bloco": "especificos",
+      "peso": 1.25,
+      "topicos": [
+        "1.1 Escassez, eficiência produtiva e alocativa, fronteira de possibilidades de produção e custo de oportunidade",
+        "1.2 Estruturas de mercado: concorrência, oligopólio e monopólio",
+        "1.3 Falhas de mercado: poder de mercado, bens públicos e semipúblicos, externalidades, informação assimétrica",
+        "2 Economia do setor público: funções do governo, estabilização e desenvolvimento",
+        "3.1–3.2 Estado regulador e criação das agências reguladoras",
+        "3.3 Teoria econômica da regulação, captura, agente-principal e condicionantes políticos",
+        "3.4 Modelos regulatórios"
+      ]
+    },
+    {
+      "nome": "Regulação",
+      "bloco": "especificos",
+      "peso": 1.0,
+      "topicos": [
+        "1 Modelos regulatórios: teoria econômica, captura e agente-principal (integrar com Economia 3.3)",
+        "2 Regulação e agências reguladoras (integrar com Noções de Regulação)",
+        "3 Regulação e formação de preços em concorrência imperfeita",
+        "4 Regulamentação x desregulamentação: tendências nacionais e internacionais",
+        "5.1–5.3 Fiscalização responsiva, regulação por incentivos e regulação para competição",
+        "5.4–5.5 Intervenções e estratégias regulatórias; sandbox regulatório",
+        "6 Agenda Regulatória, AIR e ARR: Decreto 10.411/2020"
+      ]
+    }
+  ]
+}

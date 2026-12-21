@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portal de Estudos
 
-## Getting Started
+Controle pessoal de estudos para concursos: cronômetro por matéria, horas líquidas e brutas, roadmap do edital e revisões.
+A especificação completa está em `docs/SPEC.md`, e o roadmap do concurso ANPD 2026 (Cargo 1) em `docs/roadmap-anpd-cargo1.json`.
 
-First, run the development server:
+Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Postgres + Auth + RLS).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Status
+
+- [x] **Etapa 1:** projeto, esquema do banco, login e navegação
+- [ ] Etapa 2: configurações (disponibilidade) e importação do roadmap
+- [ ] Etapa 3: cronômetro
+- [ ] Etapa 4: histórico
+- [ ] Etapa 5: tela "Hoje"
+- [ ] Etapa 6: roadmap e revisões
+- [ ] Etapa 7: relatórios
+- [ ] Etapa 8: sugestão do dia
+
+## Como rodar (primeira vez)
+
+Requisitos: Node.js 20 ou mais recente e uma conta gratuita no Supabase.
+
+1. **Crie o projeto no Supabase** (supabase.com > New project). Região sugerida: São Paulo (`sa-east-1`).
+2. **Aplique o banco:** no painel do Supabase, abra *SQL Editor > New query*, cole o conteúdo de `supabase/migrations/0001_schema.sql` e clique em *Run*.
+3. **Feche o cadastro público:** em *Authentication > Sign In / Providers*, desative *Allow new users to sign up*. O portal é só seu.
+4. **Crie o seu usuário:** em *Authentication > Users > Add user > Create new user*, informe seu e-mail e uma senha e marque *Auto Confirm User*.
+5. **Configure as chaves:** copie `.env.local.example` para `.env.local` e preencha com a *Project URL* e a *Publishable key* (em *Project Settings > API Keys*). Nunca coloque a *secret key* (ou *service_role*) aqui.
+6. **Instale e rode:**
+   ```bash
+   npm install
+   npm run dev
+   ```
+   Abra http://localhost:3000 e entre com o usuário criado no passo 4.
+
+## Estrutura
+
+```
+src/
+  proxy.ts                  # protege as rotas (no Next 16, "middleware" virou "proxy")
+  lib/supabase/             # clientes do Supabase (navegador, servidor e proxy)
+  lib/datas.ts              # datas sempre no fuso America/Sao_Paulo
+  app/login/                # tela e ações de login/logout
+  app/(app)/                # telas autenticadas: Hoje, Roadmap, Relatórios, Histórico, Configurações
+supabase/migrations/        # SQL do banco (tabelas, RLS, trava de sessão única, views)
+docs/                       # especificação e roadmap do edital
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Regras já garantidas pelo banco
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Cada tabela tem Row Level Security: o usuário só lê e grava os próprios dados.
+- No máximo uma sessão de estudo em andamento (ativa ou pausada) por usuário, e uma pausa aberta por sessão.
+- Uma sessão só pode ser `finalizada` se tiver horário de fim, e o fim nunca pode ser anterior ao início.
+- Todo usuário novo recebe a disponibilidade padrão: 2h de segunda a sexta e 3h no sábado e no domingo.
+- As views de relatório (`vw_sessoes_finalizadas` e `vw_horas_por_dia`) respeitam o RLS e agrupam por dia no horário de Brasília.

@@ -7,18 +7,29 @@ Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Post
 
 ## Status
 
-- [x] **Etapa 1:** projeto, esquema do banco, login e navegação
-- [x] **Etapa 2:** configurações (disponibilidade, data da prova, pesos) e importação do roadmap
-- [x] **Etapa 3:** cronômetro (iniciar, pausar, retomar, finalizar, trocar matéria)
-- [ ] Etapa 4: histórico
-- [ ] Etapa 5: tela "Hoje"
-- [ ] Etapa 6: roadmap e revisões
-- [ ] Etapa 7: relatórios
-- [ ] Etapa 8: sugestão do dia
+A v1 do `docs/SPEC.md` está completa:
+
+- **Hoje:** cronômetro, meta do dia, totais da semana e do mês, revisões devidas e sugestão do que estudar
+- **Roadmap:** tópicos do edital com status, horas, próxima revisão, concluir e reabrir
+- **Relatórios:** horas por dia, semana, disciplina e atividade, comparadas com o previsto
+- **Histórico:** lançar estudo à mão, editar e excluir sessões
+- **Configurações:** disponibilidade, data da prova, pesos, importação do roadmap e troca de concurso
+
+## Publicação
+
+Cada push na `main` é publicado pela Vercel. **As migrations são rodadas à mão** no SQL Editor do Supabase; se faltar uma, o portal avisa na tela em vez de quebrar. Ao criar uma migration, aumente o número em `versao_esquema()` e em `VERSAO_ESQUEMA` (`src/lib/dados.ts`).
+
+## Testes
+
+```bash
+npm test
+```
+
+Roda as regras (datas, fases, períodos, sugestão, séries) e as migrations num Postgres em memória, sem precisar do Supabase.
 
 ## Como rodar (primeira vez)
 
-Requisitos: Node.js 20 ou mais recente e uma conta gratuita no Supabase.
+Requisitos: Node.js 22 ou mais recente e uma conta gratuita no Supabase.
 
 1. **Crie o projeto no Supabase** (supabase.com > New project). Região sugerida: São Paulo (`sa-east-1`).
 2. **Aplique o banco:** no painel do Supabase, abra *SQL Editor > New query*, cole o conteúdo de cada arquivo de `supabase/migrations/`, **na ordem** (0001, 0002, …), e clique em *Run* para cada um.
@@ -38,10 +49,13 @@ Requisitos: Node.js 20 ou mais recente e uma conta gratuita no Supabase.
 src/
   proxy.ts                  # protege as rotas (no Next 16, "middleware" virou "proxy")
   lib/supabase/             # clientes do Supabase (navegador, servidor e proxy)
-  lib/datas.ts              # datas sempre no fuso America/Sao_Paulo
+  lib/dados.ts              # todas as leituras do banco
+  lib/acoes.ts              # todas as gravações passam por aqui e atualizam as telas
+  lib/{datas,plano,sugestao,periodos,series,tempo}.ts   # regras puras, cobertas por testes
   app/login/                # tela e ações de login/logout
   app/(app)/                # telas autenticadas: Hoje, Roadmap, Relatórios, Histórico, Configurações
 supabase/migrations/        # SQL do banco (tabelas, RLS, trava de sessão única, views)
+tests/                      # testes das regras e do banco
 docs/                       # especificação e roadmap do edital
 ```
 

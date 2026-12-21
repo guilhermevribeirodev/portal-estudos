@@ -42,7 +42,9 @@ Concurso inicial: **ANPD 2026 – Cargo 1 (Dados e Regulação)** · Cebraspe ·
   - **Tempo líquido** = bruto − soma das pausas (o estudo de fato)
 - Para trocar de matéria, você finaliza a sessão e inicia outra. Há um atalho para "trocar de matéria" que faz as duas coisas de uma vez.
 - Se uma sessão passar de 4h sem pausa, o portal mostra um aviso ("esqueceu o cronômetro ligado?").
-- É possível editar uma sessão (horários, disciplina, tópico) e lançar uma sessão manual. Ambas ficam marcadas como `manual = true`.
+- **Lançamento manual:** data, duração, disciplina, tópico e atividade; o horário de início é opcional (`manual = true`, e `horario_informado = false` quando ele não é preenchido).
+- **Edição:** qualquer campo de uma sessão finalizada. Corrigir o tempo preenche `editada_em`; mudar só a matéria preserva os horários.
+- **Exclusão:** definitiva, com confirmação.
 - Ao finalizar uma sessão com tópico, o portal pergunta: "Concluiu o estudo deste tópico?" (sim ou não).
 
 ### 2.3 Status dos tópicos
@@ -50,7 +52,7 @@ Concurso inicial: **ANPD 2026 – Cargo 1 (Dados e Regulação)** · Cebraspe ·
 não iniciado → em estudo → estudado → em revisão → dominado
 ```
 - **Em estudo:** o tópico tem pelo menos uma sessão registrada.
-- **Estudado:** o tópico tem pelo menos uma sessão de `teoria` **e** uma de `questoes`, e você respondeu "sim" em "concluiu o estudo?". Sem questões, o portal não deixa marcar como estudado. Nesse momento o portal agenda as revisões R1 (+1 dia), R2 (+7 dias) e R3 (+30 dias).
+- **Estudado:** o tópico tem pelo menos uma sessão de `teoria` (ou `lei_seca`) **e** uma de `questoes`, e você respondeu "sim" em "concluiu o estudo?". Sem questões, o portal não deixa marcar como estudado. Nesse momento o portal agenda as revisões R1 (+1 dia), R2 (+7 dias) e R3 (+30 dias).
 - **Em revisão:** pelo menos uma revisão foi feita e o ciclo ainda não terminou.
 - **Dominado:** a R3 foi concluída **e** as duas últimas revisões tiveram autoavaliação "domino".
 - **Regra central:** marcar uma tarefa como concluída nunca transforma o tópico em "dominado". Só o ciclo de revisões faz isso.
@@ -61,6 +63,9 @@ não iniciado → em estudo → estudado → em revisão → dominado
   - **não sei:** o ciclo recomeça (nova R1 em +1 dia).
   - **parcial:** segue para a próxima revisão, mas o tópico não pode virar "dominado" sem que as duas últimas revisões sejam "domino". Se a R3 for "parcial", o portal agenda uma R3 extra em +15 dias.
   - **domino:** segue normalmente.
+- Uma revisão feita com atraso empurra as próximas, para manter os intervalos do ciclo.
+- Uma sessão de revisão só conta para o ciclo se a revisão do tópico já estiver na data.
+- A nota pode ser dada depois: a revisão fica na tela "Hoje" até ser avaliada.
 - Revisões atrasadas continuam pendentes e aparecem em destaque na tela "Hoje".
 
 ### 2.5 O que estudar hoje (sugestão simples, sem IA)
@@ -85,7 +90,7 @@ Cada sessão tem um **tipo de atividade**:
 
 **Regra de ouro do tópico:** teoria → questões **no mesmo dia ou no dia seguinte** → revisões em 1, 7 e 30 dias.
 
-**Fases da preparação** (configuráveis por data). O portal mostra a distribuição ideal e a real da semana:
+**Fases da preparação** (calculadas a partir da data da prova; as datas abaixo valem para 18/04/2027). O portal mostra a distribuição ideal e a real da semana:
 
 | Fase | Período | Teoria | Questões | Revisão / lei seca | Discursiva / simulado |
 |---|---|---|---|---|---|
@@ -99,7 +104,7 @@ Cada sessão tem um **tipo de atividade**:
 - Discursiva: 1 por semana a partir de fevereiro e 2 por semana em abril.
 - Simulado: quinzenal a partir de março, sempre no sábado.
 
-**Rodízio das disciplinas:** em vez de uma grade fixa por dia da semana, o portal usa um **ciclo**. A próxima disciplina sugerida é a mais atrasada em relação ao tempo-alvo (2.5), sem repetir a mesma disciplina em dois dias úteis seguidos.
+**Rodízio das disciplinas:** em vez de uma grade fixa por dia da semana, o portal usa um **ciclo**. A próxima disciplina sugerida é a mais atrasada em relação ao tempo-alvo (2.5), sem repetir a mesma disciplina em dois dias úteis seguidos. Metas a partir de 2h30 viram dois blocos de disciplinas diferentes.
 
 ---
 

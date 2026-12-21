@@ -8,8 +8,8 @@ Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Post
 ## Status
 
 - [x] **Etapa 1:** projeto, esquema do banco, login e navegação
-- [ ] Etapa 2: configurações (disponibilidade) e importação do roadmap
-- [ ] Etapa 3: cronômetro
+- [x] **Etapa 2:** configurações (disponibilidade, data da prova, pesos) e importação do roadmap
+- [x] **Etapa 3:** cronômetro (iniciar, pausar, retomar, finalizar, trocar matéria)
 - [ ] Etapa 4: histórico
 - [ ] Etapa 5: tela "Hoje"
 - [ ] Etapa 6: roadmap e revisões
@@ -21,7 +21,7 @@ Stack: Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Post
 Requisitos: Node.js 20 ou mais recente e uma conta gratuita no Supabase.
 
 1. **Crie o projeto no Supabase** (supabase.com > New project). Região sugerida: São Paulo (`sa-east-1`).
-2. **Aplique o banco:** no painel do Supabase, abra *SQL Editor > New query*, cole o conteúdo de `supabase/migrations/0001_schema.sql` e clique em *Run*.
+2. **Aplique o banco:** no painel do Supabase, abra *SQL Editor > New query*, cole o conteúdo de cada arquivo de `supabase/migrations/`, **na ordem** (0001, 0002, …), e clique em *Run* para cada um.
 3. **Feche o cadastro público:** em *Authentication > Sign In / Providers*, desative *Allow new users to sign up*. O portal é só seu.
 4. **Crie o seu usuário:** em *Authentication > Users > Add user > Create new user*, informe seu e-mail e uma senha e marque *Auto Confirm User*.
 5. **Configure as chaves:** copie `.env.local.example` para `.env.local` e preencha com a *Project URL* e a *Publishable key* (em *Project Settings > API Keys*). Nunca coloque a *secret key* (ou *service_role*) aqui.
@@ -52,3 +52,5 @@ docs/                       # especificação e roadmap do edital
 - Uma sessão só pode ser `finalizada` se tiver horário de fim, e o fim nunca pode ser anterior ao início.
 - Todo usuário novo recebe a disponibilidade padrão: 2h de segunda a sexta e 3h no sábado e no domingo.
 - As views de relatório (`vw_sessoes_finalizadas` e `vw_horas_por_dia`) respeitam o RLS e agrupam por dia no horário de Brasília.
+- O cronômetro usa só o relógio do banco: as funções `iniciar_sessao`, `pausar_sessao`, `retomar_sessao`, `finalizar_sessao` e `trocar_sessao` gravam os horários, e o navegador apenas exibe a conta. Recarregar ou fechar a aba não perde nada.
+- `importar_roadmap(jsonb)` cria concurso, disciplinas e tópicos numa única transação: ou entra tudo, ou nada.

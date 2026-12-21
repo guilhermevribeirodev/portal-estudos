@@ -27,3 +27,8 @@ export function diasAte(dataIso: string, agora = new Date()) {
   const hoje = new Intl.DateTimeFormat("en-CA", { timeZone: FUSO }).format(agora);
   return Math.round((Date.parse(dataIso) - Date.parse(hoje)) / 86_400_000);
 }
+
+/** Data de hoje no fuso de Brasília, no formato yyyy-mm-dd. */
+export function hojeIso(agora = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: FUSO }).format(agora);
+}

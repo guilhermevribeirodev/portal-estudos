@@ -1,15 +1,8 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { atualizarTelas, chamarBanco, type Resultado } from "@/lib/acoes";
 import { createClient } from "@/lib/supabase/server";
 import roadmapPadrao from "@/data/roadmap-anpd-cargo1.json";
-
-export type Resultado = { ok?: string; erro?: string };
-
-function atualizarTudo() {
-  // Recarrega todas as telas (Hoje, Roadmap etc.) que dependem desses dados.
-  revalidatePath("/", "layout");
-}
 
 export async function salvarDisponibilidade(_: Resultado, form: FormData): Promise<Resultado> {
   const linhas = [];
@@ -29,7 +22,7 @@ export async function salvarDisponibilidade(_: Resultado, form: FormData): Promi
     .from("disponibilidade")
     .upsert(linhas.map((l) => ({ ...l, user_id: userId })), { onConflict: "user_id,dia_semana" });
   if (error) return { erro: error.message };
-  atualizarTudo();
+  atualizarTelas();
   return { ok: "Disponibilidade salva." };
 }
 
@@ -53,16 +46,13 @@ export async function salvarConcurso(_: Resultado, form: FormData): Promise<Resu
       .eq("id", chave.slice("peso_".length));
     if (erroPeso) return { erro: erroPeso.message };
   }
-  atualizarTudo();
+  atualizarTelas();
   return { ok: "Concurso atualizado." };
 }
 
 async function importar(dados: unknown): Promise<Resultado> {
-  const supabase = await createClient();
-  const { error } = await supabase.rpc("importar_roadmap", { dados });
-  if (error) return { erro: error.message };
-  atualizarTudo();
-  return { ok: "Roadmap importado." };
+  const { erro } = await chamarBanco("importar_roadmap", { dados });
+  return erro ? { erro } : { ok: "Roadmap importado." };
 }
 
 export async function importarRoadmapPadrao(): Promise<Resultado> {
@@ -78,4 +68,8 @@ export async function importarRoadmapJson(_: Resultado, form: FormData): Promise
   } catch {
     return { erro: "O arquivo não é um JSON válido." };
   }
+}
+
+export async function ativarConcurso(concursoId: string): Promise<Resultado> {
+  return chamarBanco("ativar_concurso", { p_concurso: concursoId });
 }

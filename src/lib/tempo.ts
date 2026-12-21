@@ -35,11 +35,26 @@ export function formatarRelogio(segundos: number) {
   return `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-/** 3900 → "1h05", 300 → "5min", 0 → "0h" */
+/** 3900 → "1h05", 300 → "5min", 45 → "<1min", 0 → "0h" */
 export function formatarDuracao(segundos: number) {
+  if (segundos > 0 && segundos < 60) return "<1min";
   const totalMin = Math.floor(segundos / 60);
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;
   if (h === 0) return m === 0 ? "0h" : `${m}min`;
   return m === 0 ? `${h}h` : `${h}h${String(m).padStart(2, "0")}`;
 }
+
+/** O que o banco devolve ao encerrar uma sessão: o tempo e o que ainda falta perguntar. */
+export type SessaoEncerrada = {
+  id: string;
+  atividade: string;
+  segundos_brutos: number;
+  segundos_liquidos: number;
+  topico_id: string | null;
+  topico: string | null;
+  topico_status: string | null;
+  tem_teoria: boolean;
+  tem_questoes: boolean;
+  revisao_id: string | null;
+};

@@ -13,14 +13,14 @@ const ITENS = [
   { href: "/configuracoes", rotulo: "Configurações" },
 ];
 
-export function Sidebar({ usuario }: { usuario: ReactNode }) {
+export function Sidebar({ usuario, concurso }: { usuario: ReactNode; concurso: ReactNode }) {
   const caminho = usePathname();
 
   return (
-    <aside className="flex w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
+    <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white">
       <div className="px-6 py-6">
         <p className="text-base font-semibold text-slate-900">Portal de Estudos</p>
-        <p className="text-xs text-slate-500">ANPD 2026 · Cargo 1</p>
+        {concurso}
       </div>
 
       <nav className="flex-1 space-y-1 px-3">
@@ -30,6 +30,7 @@ export function Sidebar({ usuario }: { usuario: ReactNode }) {
             <Link
               key={href}
               href={href}
+              aria-current={ativo ? "page" : undefined}
               className={`block rounded-lg px-3 py-2 text-sm font-medium ${
                 ativo ? "bg-indigo-50 text-indigo-700" : "text-slate-600 hover:bg-slate-50"
               }`}

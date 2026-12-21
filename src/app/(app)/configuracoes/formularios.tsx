@@ -2,12 +2,13 @@
 
 import { useActionState, useTransition, useState } from "react";
 import {
+  ativarConcurso,
   importarRoadmapJson,
   importarRoadmapPadrao,
   salvarConcurso,
   salvarDisponibilidade,
-  type Resultado,
 } from "./actions";
+import type { Resultado } from "@/lib/acoes";
 import { Mensagem, classeBotao, classeBotaoSecundario, classeCampo } from "@/components/ui";
 
 const DIAS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
@@ -153,6 +154,32 @@ export function ImportarRoadmap({ temConcurso }: { temConcurso: boolean }) {
           <Mensagem {...estadoArquivo} />
         </div>
       </form>
+    </div>
+  );
+}
+
+export function OutrosConcursos({ concursos }: { concursos: { id: string; nome: string; cargo: string | null }[] }) {
+  const [erro, setErro] = useState<string>();
+  const [ativando, iniciar] = useTransition();
+
+  return (
+    <div className="space-y-3">
+      <ul className="divide-y divide-slate-100">
+        {concursos.map((c) => (
+          <li key={c.id} className="flex items-center justify-between gap-4 py-3 text-sm">
+            <span className="text-slate-800">{[c.nome, c.cargo].filter(Boolean).join(" · ")}</span>
+            <button
+              type="button"
+              disabled={ativando}
+              onClick={() => iniciar(async () => setErro((await ativarConcurso(c.id)).erro))}
+              className={classeBotaoSecundario}
+            >
+              Tornar ativo
+            </button>
+          </li>
+        ))}
+      </ul>
+      <Mensagem erro={erro} />
     </div>
   );
 }

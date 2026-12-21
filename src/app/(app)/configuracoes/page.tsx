@@ -1,13 +1,13 @@
 import { Suspense } from "react";
-import { Secao } from "@/components/ui";
-import { buscarConcursoAtivo, buscarDisciplinas, buscarDisponibilidade } from "@/lib/dados";
-import { FormConcurso, FormDisponibilidade, ImportarRoadmap } from "./formularios";
+import { Esqueleto, Secao } from "@/components/ui";
+import { buscarConcursos, buscarDisciplinas, buscarDisponibilidade } from "@/lib/dados";
+import { FormConcurso, FormDisponibilidade, ImportarRoadmap, OutrosConcursos } from "./formularios";
 
 export default function ConfiguracoesPage() {
   return (
     <div className="max-w-5xl space-y-6">
       <h1 className="text-2xl font-semibold text-slate-900">Configurações</h1>
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />}>
+      <Suspense fallback={<Esqueleto alturas={["h-48", "h-96"]} />}>
         <Conteudo />
       </Suspense>
     </div>
@@ -15,7 +15,9 @@ export default function ConfiguracoesPage() {
 }
 
 async function Conteudo() {
-  const [concurso, minutos] = await Promise.all([buscarConcursoAtivo(), buscarDisponibilidade()]);
+  const [concursos, minutos] = await Promise.all([buscarConcursos(), buscarDisponibilidade()]);
+  const concurso = concursos.find((c) => c.ativo);
+  const outros = concursos.filter((c) => !c.ativo);
   const disciplinas = concurso ? await buscarDisciplinas(concurso.id) : [];
 
   return (
@@ -28,7 +30,7 @@ async function Conteudo() {
       </Secao>
 
       {concurso && (
-        <Secao titulo={concurso.nome} descricao={[concurso.cargo, concurso.banca].filter(Boolean).join(" · ")}>
+        <Secao key={concurso.id} titulo={concurso.nome} descricao={[concurso.cargo, concurso.banca].filter(Boolean).join(" · ")}>
           <FormConcurso
             concurso={concurso}
             disciplinas={disciplinas.map((d) => ({
@@ -48,6 +50,12 @@ async function Conteudo() {
       >
         <ImportarRoadmap temConcurso={Boolean(concurso)} />
       </Secao>
+
+      {outros.length > 0 && (
+        <Secao titulo="Outros concursos" descricao="O portal mostra só o concurso ativo. Os outros ficam guardados.">
+          <OutrosConcursos concursos={outros} />
+        </Secao>
+      )}
     </>
   );
 }
